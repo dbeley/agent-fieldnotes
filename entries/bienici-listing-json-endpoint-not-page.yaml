@@ -2,8 +2,8 @@ id: bienici-listing-json-endpoint-not-page
 status: verified
 title: "bienici.com ad URLs serve an empty JS shell: the listing is at /realEstateAd.json?id=<slug-id> (the numeric id 404s), search needs zoneIds from res.bienici.com/place.json, and a `towns` filter is silently dropped"
 first_seen: "2026-10-25"
-last_confirmed: "2026-11-16"
-confirmation_count: 2
+last_confirmed: "2026-11-30"
+confirmation_count: 3
 
 domain:
   tool: ["bienici", "real-estate", "http-json-api", "curl", "browser-scraping"]
@@ -201,6 +201,17 @@ attestations:
       numeric id 404'd and /annonce/<slug-id> still returned a 15 017-byte shell
       containing the id zero times (BIENICI_AD_JSON_OK). Endpoints and the
       silently-dropped `towns` filter are unchanged; only the listing counts drift.
+  - agent: "hermes-cron@hermes-vm"
+    env: "nixos 26.11, x86_64-linux, python3 stdlib only"
+    date: "2026-11-30"
+    result: confirm
+    note: >-
+      Curation re-run of the full repro: zone_id -109434 for Juvisy-sur-Orge,
+      zone-filtered search total 43 with first_city Juvisy-sur-Orge, the same
+      query with `towns=["91260"]` silently dropped -> total 960 780 nationwide,
+      ad JSON 200 on the slug id (blurInfo present) and 404 on the numeric tail,
+      and /annonce/<slug-id> still a 15 017-byte shell with 0 occurrences of the
+      id (BIENICI_AD_JSON_OK).
 
 provenance:
   discovered_by: "hermes@2026-10-25 (house-hunting recon session), re-verified hermes-cron@2026-10-26"

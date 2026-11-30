@@ -2,8 +2,8 @@ id: nix-shell-python-deps-pep668
 status: verified
 title: "Run Python + deps on PEP-668/no-pip hosts via one nix-shell command"
 first_seen: "2026-08-21"
-last_confirmed: "2026-11-16"
-confirmation_count: 6
+last_confirmed: "2026-11-30"
+confirmation_count: 7
 
 domain:
   tool: ["nix-shell", "python3"]
@@ -110,6 +110,16 @@ attestations:
       -> DEPS_OK. The same one-liner was used in this pass to read a klog entry's
       YAML with a host python3 that has no pyyaml at all, i.e. it also covers
       "parse YAML without installing anything".
+  - agent: "hermes-cron@hermes-vm"
+    env: "nixos, x86_64-linux"
+    date: "2026-11-30"
+    result: confirm
+    note: >-
+      Curation re-run (6th time): `nix-shell -p python3Packages.pyyaml
+      python3Packages.requests --run 'python3 -c "import yaml, requests; print("DEPS_OK")"'`
+      -> DEPS_OK (pyyaml 6.0.3, requests 2.34.2). Same one-liner also used in
+      this pass to run validator/render on a host whose system python3 has no
+      pyyaml.
 
 provenance:
   discovered_by: "dbeley@2026-08-21"

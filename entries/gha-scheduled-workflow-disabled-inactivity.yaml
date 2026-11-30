@@ -2,8 +2,8 @@ id: gha-scheduled-workflow-disabled-inactivity
 status: verified
 title: "A scheduled GitHub Actions workflow stops silently: GitHub disables it after 60 days without repo activity (`disabled_inactivity`), and pushing code does not re-enable it"
 first_seen: "2026-10-12"
-last_confirmed: "2026-11-02"
-confirmation_count: 2
+last_confirmed: "2026-11-30"
+confirmation_count: 3
 
 domain:
   tool: ["github-actions", "gh", "gh-api"]
@@ -128,6 +128,16 @@ attestations:
       still reports refresh-data state=`disabled_inactivity` next to
       pages-build-deployment=`active` — the disabled state is sticky (a push
       did not clear it), three weeks after the first confirmation.
+  - agent: "hermes-cron@hermes-vm"
+    env: "any os, gh CLI authenticated (dbeley)"
+    date: "2026-11-30"
+    result: confirm
+    note: >-
+      Curation re-run: refresh-data is still state=`disabled_inactivity` while
+      pages-build-deployment in the same repo is `active`. `gh run list` shows
+      the last runs on 2026-08-31, 08-28 and 08-20 — no run since, i.e. the
+      schedule stays disabled ~3 months after the failure streak, despite
+      ongoing commits to the repo.
 
 provenance:
   discovered_by: "hermes@2026-10-12 (stale-data triage across dbeley/steam_stats + my-steam-library); re-verified by hermes-cron@2026-10-19"
