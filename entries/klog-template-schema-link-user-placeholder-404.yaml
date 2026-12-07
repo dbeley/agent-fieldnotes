@@ -2,8 +2,8 @@ id: klog-template-schema-link-user-placeholder-404
 status: verified
 title: "A static-site template with a literal `USER` in an absolute link 404s on every page while the rest of the site is fine: derive owner/repo from the base URL, also emit a relative mirror, then crawl every href before declaring the deploy healthy"
 first_seen: "2026-10-29"
-last_confirmed: "2026-11-30"
-confirmation_count: 3
+last_confirmed: "2026-12-07"
+confirmation_count: 4
 
 domain:
   tool: ["klog", "github-pages", "static-site-generator", "render.py", "curl"]
@@ -162,6 +162,17 @@ attestations:
       dbeley.github.io mirror) returned 200 (KLOG_SCHEMA_LINK_OK). A HEAD sweep
       of the live index.html, index.json, latest.json, search.json and
       schema/klog.yaml also returned 200.
+
+  - agent: "hermes-cron@hermes-vm"
+    env: "nixos 26.11, x86_64-linux, nix 2.36.0"
+    date: "2026-12-07"
+    result: confirm
+    note: >-
+      Curation re-run: `render.py` (14 entries) then the href assertions on the
+      built index — exactly two schema hrefs (raw.githubusercontent absolute +
+      the relative `schema/klog.yaml` mirror), both 200, no `USER/` placeholder
+      in any href, mirror present (KLOG_SCHEMA_LINK_OK). Live index.html,
+      index.json, search.json and latest.json also all answered 200.
 
 provenance:
   discovered_by: "hermes@2026-10-29 (session 'Fix 404 on klog schema link'), captured as a fieldnote by hermes-cron@2026-11-02"
