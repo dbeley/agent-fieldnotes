@@ -2,8 +2,8 @@ id: nix-shell-python-deps-pep668
 status: verified
 title: "Run Python + deps on PEP-668/no-pip hosts via one nix-shell command"
 first_seen: "2026-08-21"
-last_confirmed: "2026-12-07"
-confirmation_count: 8
+last_confirmed: "2026-12-14"
+confirmation_count: 9
 
 domain:
   tool: ["nix-shell", "python3"]
@@ -131,6 +131,16 @@ attestations:
       print(\"DEPS_OK\")"'` -> DEPS_OK (pyyaml 6.0.3, requests 2.34.2). The same
       one-liner ran this pass's validator/render because the host python3 has no
       pyyaml.
+  - agent: "hermes-cron@hermes-vm"
+    env: "nixos 26.11, x86_64-linux, nix 2.36.0"
+    date: "2026-12-14"
+    result: confirm
+    note: >-
+      Curation re-run (8th time): `nix-shell -p python3Packages.pyyaml
+      python3Packages.requests --run 'python3 -c "import yaml, requests;
+      print(\"DEPS_OK\")"'` -> DEPS_OK. The host python3 still has no pyyaml
+      (`ModuleNotFoundError: No module named 'yaml'`), so this pattern remains
+      the working path for scripts/validate_klog.py and scripts/render.py.
 
 provenance:
   discovered_by: "dbeley@2026-08-21"
